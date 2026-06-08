@@ -1,0 +1,2 @@
+# Netlify redirects — serve index.html for all routes (SPA-ready)
+/*    /index.html    200

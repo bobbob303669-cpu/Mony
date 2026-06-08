@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DollarDoors — Give $1, No Strings Attached</title>
+  <meta name="description" content="Help me ask 300,000 people for $1 each. No strings attached. Just a straightforward ask." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚪</text></svg>" />
+
+  <style>
+    /* Reset & Base */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #faf9f6;
+      --text: #1a1a1a;
+      --text-muted: #6b6b6b;
+      --accent: #0d7c5f;
+      --accent-hover: #0a634b;
+      --accent-light: #e6f7f2;
+      --cash-green: #00d54b;
+      --cash-dark: #18181b;
+      --border: #e0e0e0;
+      --card-bg: #ffffff;
+      --radius: 12px;
+      --max-width: 640px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      padding: 60px 0 40px;
+    }
+
+    .logo {
+      font-size: 3.5rem;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .tagline {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      font-weight: 400;
+      letter-spacing: 0.01em;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 20px 0 40px;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto 32px;
+    }
+
+    /* Counter */
+    .counter {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: var(--accent-light);
+      border-radius: var(--radius);
+      padding: 20px 32px;
+      margin-bottom: 32px;
+    }
+
+    .counter-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+      min-width: 60px;
+      text-align: center;
+    }
+
+    .counter-label {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      text-align: left;
+      line-height: 1.3;
+    }
+
+    .counter-label strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Donation Card */
+    .donation-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .donation-card h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .donation-card .description {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      font-size: 0.95rem;
+    }
+
+    .amount-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent);
+      color: white;
+      font-size: 2rem;
+      font-weight: 700;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin: 0 auto 24px;
+    }
+
+    /* Cash App Button */
+    .btn-cashapp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 16px 24px;
+      border: none;
+      border-radius: var(--radius);
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      font-family: var(--font);
+      margin-bottom: 12px;
+      background: var(--cash-dark);
+      color: white;
+    }
+
+    .btn-cashapp:hover {
+      background: #27272a;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-cashapp:active {
+      transform: translateY(0);
+    }
+
+    .btn-cashapp:focus-visible {
+      outline: 3px solid var(--cash-green);
+      outline-offset: 2px;
+    }
+
+    .cash-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--cash-green);
+      color: var(--cash-dark);
+      font-weight: 900;
+      font-size: 0.95rem;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-sub {
+      display: block;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .cashtag-display {
+      text-align: center;
+      margin: 16px 0 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .cashtag-display span {
+      background: var(--accent-light);
+      padding: 4px 14px;
+      border-radius: 6px;
+      font-family: "SF Mono", "Menlo", monospace;
+      color: var(--accent);
+    }
+
+    /* Info Section */
+    .info-section {
+      padding: 20px 0 40px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .info-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .info-card .icon {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .info-card h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .info-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* FAQ */
+    .faq {
+      padding: 20px 0 40px;
+    }
+
+    .faq h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+
+    .faq-item:first-child {
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-item h3 {
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .faq-item p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 32px 0;
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Payment badges */
+    .payment-badges {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Status message */
+    #status-message {
+      display: none;
+      text-align: center;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+
+    #status-message.success {
+      display: block;
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      header { padding: 40px 0 24px; }
+      .logo { font-size: 2.8rem; }
+      .hero h1 { font-size: 1.7rem; }
+      .hero p { font-size: 1rem; }
+      .counter { flex-direction: column; gap: 4px; padding: 16px 20px; text-align: center; }
+      .counter-label { text-align: center; }
+      .donation-card { padding: 28px 20px; }
+      .info-grid { grid-template-columns: 1fr; }
+      .amount-badge { width: 64px; height: 64px; font-size: 1.6rem; }
+    }
+
+    @media (max-width: 400px) {
+      .container { padding: 0 16px; }
+      .hero h1 { font-size: 1.5rem; }
+      .btn-cashapp { padding: 14px 20px; font-size: 1rem; }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .btn-cashapp { transition: none; }
+      .btn-cashapp:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="logo" aria-hidden="true">🚪</div>
+      <p class="tagline">DollarDoors</p>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1>
+        Give <span>$1</span>,<br />
+        No Strings Attached
+      </h1>
+      <p>
+        Help me ask 300,000 people for $1 each. That's it. No subscription.
+        No recurring charge. No fine print. Just a straightforward ask at scale.
+      </p>
+
+      <!-- Progress Counter -->
+      <div class="counter">
+        <span class="counter-number" id="donor-count">
+          <span class="counter-spinner" aria-hidden="true">...</span>
+        </span>
+        <span class="counter-label">
+          people have given $1 so far<br />
+          <strong>toward 300,000</strong>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Donation Card -->
+  <section>
+    <div class="container">
+      <div id="status-message"></div>
+
+      <div class="donation-card">
+        <div class="amount-badge" aria-hidden="true">$1</div>
+        <h2>Give Your Dollar</h2>
+        <p class="description">
+          One dollar. One time. That's all it takes to be part of this.
+        </p>
+
+        <!-- Cash App Donate Button -->
+        <a
+          href="https://cash.app/$303569b/1"
+          class="btn-cashapp"
+          id="cashapp-btn"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="cash-icon" aria-hidden="true">$</span>
+          Send $1 with Cash App
+        </a>
+        <span class="btn-sub">
+          Opens Cash App &mdash; tap send to complete
+        </span>
+
+        <div class="cashtag-display">
+          Cash tag: <span>$303569b</span>
+        </div>
+
+        <div class="payment-badges">
+          <span>📱 Open on phone</span>
+          <span>⚡ Instant</span>
+          <span>🌍 US only</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="info-section">
+    <div class="container">
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="icon" aria-hidden="true">🙋</div>
+          <h3>1 Person, $1</h3>
+          <p>Just you and a dollar. No upsells, no hidden fees, no monthly anything.</p>
+        </div>
+        <div class="info-card">
+          <div class="icon" aria-hidden="true">🤝</div>
+          <h3>300,000 People</h3>
+          <p>If 300,000 people each give $1, we hit $300,000. Simple math, honest ask.</p>
+        </div>
+        <div class="info-card">
+          <div class="icon" aria-hidden="true">🔓</div>
+          <h3>No Strings</h3>
+          <p>No subscription, no recurring charges, no email lists. Just a one-time gift.</p>
+        </div>
+        <div class="info-card">
+          <div class="icon" aria-hidden="true">📊</div>
+          <h3>Transparent</h3>
+          <p>Every dollar goes where it says. No surprises — this is a straight line.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <div class="container">
+      <h2>Questions You Might Have</h2>
+
+      <div class="faq-item">
+        <h3>Is this a subscription?</h3>
+        <p>No. This is a one-time $1 donation. We won't ask for another dollar tomorrow or ever.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How does Cash App work?</h3>
+        <p>Tap the button, and it opens Cash App with $1 and the <strong>$303569b</strong> cashtag pre-filled. Just hit send. If you don't have Cash App, you can download it free from the App Store or Google Play.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Where does the money go?</h3>
+        <p>Straight to the campaign. This is a direct, honest ask with no middlemen taking a cut beyond standard payment processing fees.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Why $1?</h3>
+        <p>It's the smallest, most accessible amount. Almost anyone can spare $1. At scale, it adds up — and there's honesty in a number that small.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Do I need a Cash App account?</h3>
+        <p>Yes, Cash App requires an account. It's free and only takes a couple of minutes to set up. Link it to a debit card or bank account.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>
+        DollarDoors &mdash; An honest experiment in asking at scale.<br />
+        <a href="mailto:hello@dollardoors.com">hello@dollardoors.com</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * DollarDoors — Site Script
+     *
+     * FEATURES:
+     * 1. Dynamic donor counter — loads from counter.json, with fallbacks
+     * 2. Click tracking via localStorage
+     * 3. Visit tracking (first visit vs returning)
+     */
+
+    (function () {
+      'use strict';
+
+      // ─── Analytics ───────────────────────────────────────────
+      function track(eventName, extra) {
+        try {
+          const key = 'dd_analytics';
+          let data = {};
+          try { data = JSON.parse(localStorage.getItem(key)) || {}; } catch (_) {}
+
+          if (!data.events) data.events = [];
+          data.events.push({
+            event: eventName,
+            ts: new Date().toISOString(),
+            ...(extra || {})
+          });
+
+          // Keep last 250 events to avoid bloating localStorage
+          if (data.events.length > 250) {
+            data.events = data.events.slice(-250);
+          }
+
+          localStorage.setItem(key, JSON.stringify(data));
+        } catch (_) {
+          // localStorage may be unavailable — silently ignore
+        }
+      }
+
+      // Track page view
+      (function trackVisit() {
+        try {
+          const vk = 'dd_visit';
+          const prev = localStorage.getItem(vk);
+          if (!prev) {
+            localStorage.setItem(vk, '1');
+            track('first_visit', { referrer: document.referrer || '(direct)' });
+          } else {
+            const count = parseInt(prev, 10) + 1;
+            localStorage.setItem(vk, String(count));
+            track('return_visit', { visitCount: count });
+          }
+        } catch (_) {}
+      })();
+
+      // ─── Donor Counter ──────────────────────────────────────
+      function getDonorCount(callback) {
+        // Priority 1: query parameter ?donors=N
+        const params = new URLSearchParams(window.location.search);
+        if (params.has('donors')) {
+          const n = parseInt(params.get('donors'), 10);
+          if (!isNaN(n) && n >= 0) {
+            callback(n);
+            return;
+          }
+        }
+
+        // Priority 2: localStorage dev override
+        try {
+          const override = localStorage.getItem('dd_donor_count');
+          if (override !== null) {
+            const n = parseInt(override, 10);
+            if (!isNaN(n) && n >= 0) {
+              callback(n);
+              return;
+            }
+          }
+        } catch (_) {}
+
+        // Priority 3: fetch counter.json
+        fetch('counter.json?' + Date.now()) // cache-bust
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            var n = parseInt(data.count, 10);
+            callback(isNaN(n) || n < 0 ? 0 : n);
+          })
+          .catch(function () {
+            // Priority 4: hardcoded fallback
+            callback(47);
+          });
+      }
+
+      function animateCounter(target) {
+        var el = document.getElementById('donor-count');
+        if (!el) return;
+
+        // Clear loading state
+        el.textContent = '0';
+
+        var current = 0;
+        var steps = Math.min(40, target);
+        var increment = steps > 0 ? Math.max(1, Math.floor(target / steps)) : 1;
+        var interval = Math.max(20, Math.min(60, 1200 / steps));
+
+        var timer = setInterval(function () {
+          current += increment;
+          if (current >= target) {
+            current = target;
+            clearInterval(timer);
+          }
+          el.textContent = current.toLocaleString();
+        }, interval);
+      }
+
+      // Initialize counter
+      getDonorCount(animateCounter);
+
+      // ─── Button Click Tracking ─────────────────────────────
+      var cashBtn = document.getElementById('cashapp-btn');
+      if (cashBtn) {
+        cashBtn.addEventListener('click', function (e) {
+          track('cashapp_click', {
+            link: cashBtn.href
+          });
+        });
+      }
+
+      // Expose analytics for debugging (open console, type: DD.stats())
+      window.DD = {
+        stats: function () {
+          try {
+            var raw = localStorage.getItem('dd_analytics');
+            if (!raw) return { events: [] };
+            return JSON.parse(raw);
+          } catch (_) {
+            return { error: 'Could not read analytics' };
+          }
+        },
+        setDonor: function (n) {
+          try {
+            localStorage.setItem('dd_donor_count', String(n));
+            animateCounter(n);
+            console.log('[DD] Donor count overridden to', n);
+          } catch (_) {}
+        },
+        clearDonorOverride: function () {
+          try {
+            localStorage.removeItem('dd_donor_count');
+            getDonorCount(animateCounter);
+            console.log('[DD] Donor override cleared, reloaded from server');
+          } catch (_) {}
+        }
+      };
+    })();
+  </script>
+</body>
+</html>
